@@ -27,8 +27,8 @@ if [ -f "$HOME/.unity/env" ]; then . "$HOME/.unity/env"; fi
 # rustup is keg-only (it conflicts with the rust formula), so Homebrew doesn't link it.
 export PATH="$(brew --prefix rustup)/bin:$PATH"
 
-# Claude Code through Kong AI Gateway, kept out of ~/.claude/settings.json so Claude.app is unaffected.
-alias klaude='claude --settings ~/.claude/kong-gateway.json'
+# Claude Code on the corporate account, with its own login and settings (CLI only).
+alias klaude='CLAUDE_CONFIG_DIR=~/.claude-kong claude'
 {{- end }}
 
 export VISUAL="zed --wait"
